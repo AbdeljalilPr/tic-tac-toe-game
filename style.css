@@ -1,0 +1,85 @@
+
+body{
+    margin: 0;
+    --cell-size:100px;
+    --mark-size:calc(var(--cell-size)* 0.9);
+}
+.board{
+
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    justify-content: center;
+    align-content: center;
+    grid-template-columns: repeat(3,auto);
+    border: 3px solid rgba(207, 30, 207, 0.267);
+    
+}
+
+.cell{
+
+    width: var(--cell-size);
+    height: var(--cell-size);
+    background-color: rgb(202, 200, 200);
+    border: 1px solid #434;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+
+}
+.cell.x::before,.cell.x::after{
+width:calc( var(--mark-size)*0.15);
+height: var(--mark-size);
+position: absolute;
+background-color: black;
+content:'';
+/* font-weight: bold; */
+}
+/* apply hover effect with x or o only on circle emty  */
+.board .cell:not(.x):not(.circle):hover::before,
+.board .cell:not(.x):not(.circle):hover::after{
+    width:calc( var(--mark-size)*0.15);
+    height: var(--mark-size);
+    position: absolute;
+    background-color: rgb(99, 93, 93);
+    content:'';
+    /* font-weight: bold; */
+    }
+    .board .cell:not(.x):not(.circle):hover::before{
+        transform: rotate(45deg);
+    }
+    
+    .board .cell:not(.x):not(.circle):hover::after{
+        transform: rotate(-45deg);
+    }
+        /* end hover */
+
+.cell.x::before{
+    transform: rotate(45deg);
+}
+
+.cell.x::after{
+    transform: rotate(-45deg);
+}
+
+.cell.circle::before,.cell.circle::after{
+    position: absolute;
+    border-radius: 50%;
+    content:'';
+    /* font-weight: bold; */
+    }
+    
+.cell.circle::before{
+    width:var(--mark-size); 
+    height: var(--mark-size);
+    background-color: black;
+    }
+    
+.cell.circle::after{
+
+width:calc(var(--mark-size * .6)); 
+height:calc(var(--mark-size * .6));
+background-color: white;
+}
